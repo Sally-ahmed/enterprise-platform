@@ -1,0 +1,9 @@
+# Only portals are exposed. The shared services stay inside the cluster unless VMs need them.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: sample-portal
+spec:
+  to: { kind: Service, name: sample-portal }
+  port: { targetPort: 8080 }
+  tls: { termination: edge, insecureEdgeTerminationPolicy: Redirect }

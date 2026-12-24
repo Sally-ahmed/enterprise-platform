@@ -1,0 +1,27 @@
+{
+  "Urls": "http://+:5103",
+  "Auth": {
+    "Mode": "Entra",
+    "Authority": "https://login.microsoftonline.com/<TENANT-ID>",
+    "Audience": "api://<PLATFORM-CLIENT-ID>"
+  },
+  "Database": {
+    "Provider": "Oracle",
+    "OracleVersion": "19",
+    "ConnectionString": "User Id=NOTIFICATIONS;Password=<PASSWORD>;Data Source=<HOST>:1521/<SERVICE>"
+  },
+  "Platform": {
+    "Applications": {
+      "<PORTAL-CLIENT-ID>": "sample-portal",
+      "<PLATFORM-CLIENT-ID>": "approvals"
+    }
+  },
+  "Email": {
+    "Host": "<SMTP-HOST>",
+    "Port": 587,
+    "UseTls": true,
+    "From": "Portals <portals@example.com>",
+    "User": "",
+    "Password": ""
+  }
+}

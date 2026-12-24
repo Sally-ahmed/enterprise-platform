@@ -1,0 +1,81 @@
+/*
+ * Brand look: maroon and gold. Load after a Material prebuilt theme.
+ * Change the --pk-* values to rebrand; Material controls follow because its own variables are set from them below.
+ */
+:root {
+  --pk-font: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --pk-brand: #7b172a;
+  --pk-brand-dark: #5e121b;
+  --pk-brand-light: #8f2432;
+  --pk-brand-tint: #f0e2e4;
+  --pk-on-brand: #ffffff;
+  --pk-gold: #bd9e5e;
+  --pk-gold-line: #d9c394;
+  --pk-on-gold: #2a1c06;
+  --pk-accent: var(--pk-brand);
+  --pk-surface: #ffffff;
+  --pk-page: #eef1f3;
+  --pk-table-head: #edf1f2;
+  --pk-border: #dde1e5;
+  --pk-control-border: #c9ced4;
+  --pk-text: #1c1c1e;
+  --pk-text-muted: #596068;
+  --pk-good: #1a6b39;
+  --pk-good-bg: #daecdf;
+  --pk-good-line: #a9d3b7;
+  --pk-bad: #a12622;
+  --pk-bad-bg: #f7dad8;
+  --pk-bad-line: #e8b0ad;
+  --pk-wait: #935000;
+  --pk-wait-bg: #fbebd3;
+  --pk-neutral-bg: #eaedf0;
+  --pk-radius: 6px;
+}
+
+html {
+  --mat-sys-primary: var(--pk-brand);
+  --mat-sys-on-primary: var(--pk-on-brand);
+  --mat-sys-primary-container: var(--pk-brand-tint);
+  --mat-sys-on-primary-container: var(--pk-brand-dark);
+  --mat-sys-secondary-container: var(--pk-brand-tint);
+  --mat-sys-on-secondary-container: var(--pk-brand-dark);
+  --mat-sys-surface: var(--pk-surface);
+  --mat-sys-surface-container: var(--pk-surface);
+  --mat-sys-surface-container-high: var(--pk-surface);
+  --mat-sys-surface-variant: var(--pk-neutral-bg);
+  --mat-sys-on-surface: var(--pk-text);
+  --mat-sys-on-surface-variant: var(--pk-text-muted);
+  --mat-sys-outline: var(--pk-control-border);
+  --mat-sys-outline-variant: var(--pk-border);
+  --mat-sys-body-large-font: var(--pk-font);
+  --mat-sys-body-medium-font: var(--pk-font);
+  --mat-sys-body-small-font: var(--pk-font);
+  --mat-sys-label-large-font: var(--pk-font);
+  --mat-sys-label-medium-font: var(--pk-font);
+  --mat-sys-label-small-font: var(--pk-font);
+  --mat-sys-title-large-font: var(--pk-font);
+  --mat-sys-title-small-font: var(--pk-font);
+  --mat-sys-headline-small-font: var(--pk-font);
+  --mat-sys-body-large-tracking: 0;
+  --mat-sys-body-medium-tracking: 0;
+  --mat-sys-label-large-tracking: 0;
+  --mat-button-filled-container-shape: var(--pk-radius);
+  --mat-button-outlined-container-shape: var(--pk-radius);
+  --mat-button-text-container-shape: var(--pk-radius);
+  --mat-button-outlined-outline-color: var(--pk-control-border);
+  --mat-form-field-outlined-container-shape: var(--pk-radius);
+  --mat-menu-container-shape: 8px;
+  --mat-dialog-container-shape: 12px;
+}
+
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--pk-font); font-size: 0.9375rem; color: var(--pk-text); background: var(--pk-page); }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+h2 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 12px; }
+.pk-page { padding: 24px; display: grid; gap: 20px; }
+.pk-page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pk-card { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: 8px; padding: 16px; min-width: 0; box-shadow: 0 1px 3px rgb(28 28 30 / 6%); }
+.pk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-muted { color: var(--pk-text-muted); }
+/* Arrows that point along the reading direction. */
+[dir='rtl'] .pk-flip { transform: scaleX(-1); }

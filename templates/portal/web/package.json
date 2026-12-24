@@ -1,0 +1,44 @@
+{
+  "name": "sample-portal",
+  "version": "0.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false --coverage",
+    "lint": "eslint src"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "@angular/cdk": "^22.3.0",
+    "@angular/material": "^22.3.0",
+    "@azure/msal-browser": "^5.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "material-icons": "^1.13.0",
+    "@platform/ui-kit": "file:../../../angular/dist/platform-ui-kit-0.1.0.tgz",
+    "@fontsource/inter": "^5.0.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "angular-eslint": "^22.0.0",
+    "typescript-eslint": "^8.0.0",
+    "eslint-plugin-sonarjs": "^4.0.0"
+  }
+}

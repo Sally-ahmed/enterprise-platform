@@ -1,0 +1,26 @@
+{
+  "Urls": "http://+:5102",
+  "Auth": {
+    "Mode": "Entra",
+    "Authority": "https://login.microsoftonline.com/<TENANT-ID>",
+    "Audience": "api://<PLATFORM-CLIENT-ID>"
+  },
+  "Database": {
+    "Provider": "Oracle",
+    "OracleVersion": "19",
+    "ConnectionString": "User Id=FILES;Password=<PASSWORD>;Data Source=<HOST>:1521/<SERVICE>"
+  },
+  "Platform": {
+    "Applications": {
+      "<PORTAL-CLIENT-ID>": "sample-portal",
+      "<PLATFORM-CLIENT-ID>": "approvals"
+    }
+  },
+  "Files": {
+    "Root": "/var/lib/platform/files",
+    "MaxMegabytes": 20,
+    "Scanner": "ClamAv",
+    "ClamAvHost": "<CLAMAV-HOST>",
+    "ClamAvPort": 3310
+  }
+}

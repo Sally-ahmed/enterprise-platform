@@ -1,0 +1,28 @@
+{
+  "Urls": "http://+:5104",
+  "Auth": {
+    "Mode": "Entra",
+    "Authority": "https://login.microsoftonline.com/<TENANT-ID>",
+    "Audience": "api://<PLATFORM-CLIENT-ID>",
+    "ClientId": "<PLATFORM-CLIENT-ID>",
+    "ClientSecret": "<SECRET>"
+  },
+  "Database": {
+    "Provider": "Oracle",
+    "OracleVersion": "19",
+    "ConnectionString": "User Id=APPROVALS;Password=<PASSWORD>;Data Source=<HOST>:1521/<SERVICE>"
+  },
+  "Platform": {
+    "Applications": {
+      "<PORTAL-CLIENT-ID>": "sample-portal",
+      "<PLATFORM-CLIENT-ID>": "approvals"
+    },
+    "Scope": "api://<PLATFORM-CLIENT-ID>/.default",
+    "Services": {
+      "Audit": "http://<AUDIT-HOST>:5101",
+      "Files": "http://<FILES-HOST>:5102",
+      "Notifications": "http://<NOTIFICATIONS-HOST>:5103",
+      "Approvals": "http://<APPROVALS-HOST>:5104"
+    }
+  }
+}

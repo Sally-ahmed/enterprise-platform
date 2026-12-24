@@ -1,0 +1,43 @@
+CREATE TABLE [AUDIT_EVENT] (
+    [ID] uniqueidentifier NOT NULL,
+    [AT] datetime2 NOT NULL,
+    [RECEIVED_AT] datetime2 NOT NULL,
+    [APPLICATION] nvarchar(100) NOT NULL,
+    [ACTOR_ID] nvarchar(100) NOT NULL,
+    [ACTOR_NAME] nvarchar(200) NOT NULL,
+    [ACTION] nvarchar(100) NOT NULL,
+    [ENTITY_TYPE] nvarchar(100) NOT NULL,
+    [ENTITY_ID] nvarchar(100) NOT NULL,
+    [DETAILS] nvarchar(max) NULL,
+    [TRACE_ID] nvarchar(64) NULL,
+    CONSTRAINT [PK_AUDIT_EVENT] PRIMARY KEY ([ID])
+);
+GO
+
+
+CREATE TABLE [OUTBOX_MESSAGE] (
+    [ID] uniqueidentifier NOT NULL,
+    [KIND] nvarchar(40) NOT NULL,
+    [PAYLOAD] nvarchar(max) NOT NULL,
+    [STATE] nvarchar(30) NOT NULL,
+    [ATTEMPTS] int NOT NULL,
+    [CREATED_AT] datetime2 NOT NULL,
+    [NEXT_ATTEMPT_AT] datetime2 NOT NULL,
+    [LAST_ERROR] nvarchar(1000) NULL,
+    CONSTRAINT [PK_OUTBOX_MESSAGE] PRIMARY KEY ([ID])
+);
+GO
+
+
+CREATE INDEX [IX_AUDIT_EVENT_AT] ON [AUDIT_EVENT] ([AT]);
+GO
+
+
+CREATE INDEX [IX_AUDIT_EVENT_ENTITY_TYPE_ENTITY_ID] ON [AUDIT_EVENT] ([ENTITY_TYPE], [ENTITY_ID]);
+GO
+
+
+CREATE INDEX [IX_OUTBOX_MESSAGE_STATE_NEXT_ATTEMPT_AT] ON [OUTBOX_MESSAGE] ([STATE], [NEXT_ATTEMPT_AT]);
+GO
+
+

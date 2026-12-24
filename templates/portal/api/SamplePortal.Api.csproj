@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformSource>$(MSBuildThisFileDirectory)../../../dotnet/libs/Platform.ServiceKit/Platform.ServiceKit.csproj</PlatformSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Inside the platform repository use the source; in a generated portal use the published package. -->
+    <ProjectReference Include="$(PlatformSource)" Condition="Exists('$(PlatformSource)')" />
+    <PackageReference Include="Platform.ServiceKit" Version="0.1.0" Condition="!Exists('$(PlatformSource)')" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

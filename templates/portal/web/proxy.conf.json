@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://localhost:5100"
+  },
+  "/platform": {
+    "target": "http://localhost:5100"
+  },
+  "/config.json": {
+    "target": "http://localhost:5100"
+  }
+}

@@ -1,0 +1,57 @@
+# oc process -f service.yaml -p NAME=audit -p IMAGE=registry.example/platform/audit:0.1.0 | oc apply -f -
+# First store the settings:  oc create secret generic audit-settings --from-file=settings.json=audit.json
+apiVersion: template.openshift.io/v1
+kind: Template
+metadata:
+  name: platform-service
+parameters:
+  - { name: NAME, required: true }
+  - { name: IMAGE, required: true }
+  - { name: REPLICAS, value: "2" }
+objects:
+  - apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: ${NAME}
+      labels: { app: "${NAME}" }
+    spec:
+      replicas: ${{REPLICAS}}
+      selector:
+        matchLabels: { app: "${NAME}" }
+      template:
+        metadata:
+          labels: { app: "${NAME}" }
+        spec:
+          automountServiceAccountToken: false
+          containers:
+            - name: app
+              image: ${IMAGE}
+              ports: [{ containerPort: 8080 }]
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities: { drop: [ALL] }
+              readinessProbe:
+                httpGet: { path: /health/ready, port: 8080 }
+              livenessProbe:
+                httpGet: { path: /health/live, port: 8080 }
+                initialDelaySeconds: 10
+              resources:
+                requests: { cpu: 50m, memory: 192Mi }
+                limits: { memory: 512Mi }
+              volumeMounts:
+                - { name: settings, mountPath: /config, readOnly: true }
+                - { name: tmp, mountPath: /tmp }
+          volumes:
+            - name: settings
+              secret: { secretName: "${NAME}-settings" }
+            - name: tmp
+              emptyDir: {}
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      name: ${NAME}
+    spec:
+      selector: { app: "${NAME}" }
+      ports: [{ port: 80, targetPort: 8080 }]

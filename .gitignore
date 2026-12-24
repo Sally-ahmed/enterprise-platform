@@ -1,0 +1,14 @@
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+.angular/
+*.db
+*.db-*
+.data/
+artifacts/
+TestResults/
+.env
+templates/portal/web/package-lock.json
+.sonarqube/

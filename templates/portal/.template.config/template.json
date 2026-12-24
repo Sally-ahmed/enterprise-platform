@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Platform team",
+  "classifications": [
+    "Web",
+    "Portal"
+  ],
+  "identity": "Platform.Portal",
+  "name": "Platform portal (Angular + .NET)",
+  "shortName": "platform-portal",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "SamplePortal",
+  "preferNameDirectory": true,
+  "symbols": {
+    "kebab": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "kebab",
+      "replaces": "sample-portal",
+      "fileRename": "sample-portal"
+    },
+    "uiKit": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "0.1.0",
+      "description": "Version (or file path) of @platform/ui-kit",
+      "replaces": "file:../../../angular/dist/platform-ui-kit-0.1.0.tgz"
+    }
+  },
+  "forms": {
+    "kebab": {
+      "identifier": "kebabCase"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "**/bin/**",
+            "**/obj/**",
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/coverage/**",
+            "**/.angular/**",
+            "**/.data/**",
+            "web/package-lock.json",
+            ".template.config/**"
+          ]
+        }
+      ]
+    }
+  ]
+}

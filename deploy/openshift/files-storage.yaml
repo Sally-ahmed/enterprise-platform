@@ -1,0 +1,9 @@
+# The files service needs shared storage. After creating it:
+#   oc set volume deployment/files --add --name=data --type=pvc --claim-name=files-data --mount-path=/data
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: files-data
+spec:
+  accessModes: [ReadWriteMany]
+  resources: { requests: { storage: 100Gi } }

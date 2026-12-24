@@ -1,0 +1,19 @@
+{
+  "Urls": "http://+:5101",
+  "Auth": {
+    "Mode": "Entra",
+    "Authority": "https://login.microsoftonline.com/<TENANT-ID>",
+    "Audience": "api://<PLATFORM-CLIENT-ID>"
+  },
+  "Database": {
+    "Provider": "Oracle",
+    "OracleVersion": "19",
+    "ConnectionString": "User Id=AUDIT;Password=<PASSWORD>;Data Source=<HOST>:1521/<SERVICE>"
+  },
+  "Platform": {
+    "Applications": {
+      "<PORTAL-CLIENT-ID>": "sample-portal",
+      "<PLATFORM-CLIENT-ID>": "approvals"
+    }
+  }
+}

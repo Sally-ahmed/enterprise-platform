@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/libs/">
+    <Project Path="libs/Platform.Clients/Platform.Clients.csproj" />
+    <Project Path="libs/Platform.ServiceKit/Platform.ServiceKit.csproj" />
+  </Folder>
+  <Folder Name="/services/">
+    <Project Path="services/ApprovalsService/ApprovalsService.csproj" />
+    <Project Path="services/AuditService/AuditService.csproj" />
+    <Project Path="services/FilesService/FilesService.csproj" />
+    <Project Path="services/NotificationsService/NotificationsService.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Platform.Tests/Platform.Tests.csproj" />
+  </Folder>
+  <Project Path="../templates/portal/api/SamplePortal.Api.csproj" />
+</Solution>

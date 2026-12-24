@@ -1,0 +1,20 @@
+{
+  "name": "@platform/ui-kit",
+  "version": "0.1.0",
+  "peerDependencies": {
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@azure/msal-browser": "^5.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./styles.css": "./styles.css"
+  }
+}
