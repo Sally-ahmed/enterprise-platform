@@ -5,7 +5,7 @@ using Platform.Clients;
 
 namespace Platform.ServiceKit;
 
-/// <summary>Implement this in a portal to keep its records in step with the approvals service.</summary>
+/// <summary>Implement this in a portal to keep its records in step with the approvals service. Register one per kind of record.</summary>
 public interface IApprovalTracker
 {
     /// <summary>Approval ids of records still waiting for a result.</summary>
@@ -30,10 +30,10 @@ public class ApprovalSyncWorker(IServiceScopeFactory scopes, ILogger<ApprovalSyn
     private async Task SyncAsync(CancellationToken ct)
     {
         await using var scope = scopes.CreateAsyncScope();
-        var tracker = scope.ServiceProvider.GetRequiredService<IApprovalTracker>();
         var approvals = scope.ServiceProvider.GetRequiredService<ApprovalsClient>();
-        foreach (var ids in (await tracker.GetOpenAsync(ct)).Chunk(200))
-            foreach (var done in (await approvals.GetStatusesAsync(ids, ct)).Where(s => s.Status != ApprovalStatus.Pending))
-                await tracker.CompleteAsync(done.Id, done.Status, ct);
+        foreach (var tracker in scope.ServiceProvider.GetServices<IApprovalTracker>())
+            foreach (var ids in (await tracker.GetOpenAsync(ct)).Chunk(200))
+                foreach (var done in (await approvals.GetStatusesAsync(ids, ct)).Where(s => s.Status != ApprovalStatus.Pending))
+                    await tracker.CompleteAsync(done.Id, done.Status, ct);
     }
 }

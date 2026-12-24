@@ -43,7 +43,20 @@ OpenShift: build the image from the same folder with `deploy/openshift/Dockerfil
 `/health/live` and `/health/ready` are open for load balancers. Several copies of any service can run together;
 the files service then needs a shared folder.
 
-## 5. SonarQube in the pipeline
+## 5. When something is wrong
+
+| You see | Look at |
+|---|---|
+| Service does not start | The log names the missing setting. Linux: `journalctl -u platform-<service>`. Check `PLATFORM_CONFIG` points at the settings file |
+| `/health/ready` fails, `/health/live` works | The database cannot be reached |
+| 401 on every call | `Auth:Audience`, and token version `2` in the app registration |
+| 403 | The role is missing, or was given on the wrong app registration. See [entra.md](entra.md) |
+| Requests stay "Pending Approval" but nobody has them in their inbox | Table `OUTBOX_MESSAGE` in the portal's database: `LAST_ERROR` says why sending failed |
+| Outbox rows with `STATE = 'Dead'` | They failed 12 times. Fix the cause, then set `STATE = 'Pending'`, `ATTEMPTS = 0` and `NEXT_ATTEMPT_AT` to now |
+
+Delivered outbox rows are deleted after 7 days. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to send traces and metrics to your monitoring.
+
+## 6. SonarQube in the pipeline
 
 Run `scripts/sonar.sh` with `SONAR_HOST_URL` and `SONAR_TOKEN` set. `SONAR_WAIT=true` fails the step when the quality gate fails.
 The agent needs the .NET 10 SDK, Node and bash. The same C# rules run in every build, and `npm run lint` applies the TypeScript ones.

@@ -15,6 +15,7 @@ using Microsoft.Extensions.Http;
 using Oracle.ManagedDataAccess.Client;
 using Platform.Clients;
 using Platform.ServiceKit;
+using SamplePortal.Api;
 using SamplePortal.Api.PurchaseRequests;
 
 namespace Platform.Tests;

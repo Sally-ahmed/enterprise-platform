@@ -9,7 +9,21 @@ Ready-made parts for building portals: shared .NET services, an Angular componen
 | `angular/projects/ui-kit` | `@platform/ui-kit`: page frame, table, form, upload, approvals, notifications, dashboard, Arabic/English |
 | `templates/portal` | A complete sample portal. It is also the template for new ones |
 | `deploy` | Linux VM, Windows VM and OpenShift files, settings examples, database scripts |
-| `scripts` | Local run, publish, database scripts, SonarQube |
+| `scripts` | Local run, checks, publish, database scripts, SonarQube |
+| `pipelines/repo-access` | Azure pipeline that gives people access to a repository after approval |
+
+## Documentation
+
+| Read this | To |
+|---|---|
+| [Getting started](docs/getting-started.md) | Run it, create a portal, add a module |
+| [Architecture](docs/architecture.md) | See how the parts work together, and why |
+| [UI components](docs/ui-kit.md) | Use the Angular components |
+| [Services](docs/services.md) | Call approvals, notifications, files and audit, from .NET or anything else |
+| [Deployment](docs/deployment.md) | Install on VMs or OpenShift, settings, database, SonarQube, problems |
+| [Entra ID](docs/entra.md) | Set up sign-in and roles |
+| [Repository access](docs/repo-access.md) | Approve who gets access to which repository |
+| [Prompts for Claude](docs/claude-prompts.md) | Build with Claude using fewer tokens |
 
 ## Try it (needs .NET 10 SDK and Node 22.22.3+)
 
@@ -46,9 +60,11 @@ portal's `web/src/styles.css` to change only that one.
 - Each service has its own database schema, on Oracle (19 or later) or SQL Server, chosen in settings.
 - Java and Node applications can use the same services over REST. In development each service publishes its description at `/openapi/v1.json`.
 
-See [docs/deployment.md](docs/deployment.md) and [docs/entra.md](docs/entra.md).
-
 ## Tests
+
+    node scripts/check.mjs     # everything: build, lint and tests, one line per step
+
+Or one part at a time, and against a real database:
 
     dotnet test dotnet/tests/Platform.Tests
     TEST_DB=SqlServer TEST_DB_ADMIN='<admin connection string>' dotnet test dotnet/tests/Platform.Tests

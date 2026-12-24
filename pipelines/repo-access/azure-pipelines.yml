@@ -1,0 +1,63 @@
+# Gives or removes a person's access to one repository, after approval. Set-up: docs/repo-access.md
+# The approval is NOT in this file: it is a check on the service connection, so editing this file cannot skip it.
+trigger: none
+pr: none
+
+parameters:
+  - name: action
+    displayName: What to do
+    type: string
+    default: Grant
+    values: [Grant, Revoke]
+  - name: repository
+    displayName: Repository (Project/Repository)
+    type: string
+    # Only repositories listed here can be requested.
+    values:
+      - MyProject/enterprise-platform
+      - MyProject/leave-requests
+  - name: user
+    displayName: User (e-mail they sign in with)
+    type: string
+  - name: access
+    displayName: Access (ignored when revoking)
+    type: string
+    default: Read
+    values: [Read, Contribute]
+  - name: reason
+    displayName: Reason
+    type: string
+
+# One run at a time. Works together with the Exclusive Lock check on the service connection.
+lockBehavior: sequential
+
+stages:
+  - stage: Access
+    # This line is what the approver reads.
+    ${{ if eq(parameters.action, 'Grant') }}:
+      displayName: 'Grant ${{ parameters.access }} on ${{ parameters.repository }} to ${{ parameters.user }} - ${{ parameters.reason }}'
+    ${{ else }}:
+      displayName: 'Revoke ${{ parameters.repository }} from ${{ parameters.user }} - ${{ parameters.reason }}'
+    jobs:
+      - job: Apply
+        displayName: Apply the change
+        timeoutInMinutes: 10
+        pool:
+          vmImage: ubuntu-latest # for your own agents: name: <pool>. They need the Azure CLI and PowerShell 7.
+        steps:
+          - checkout: self
+            fetchDepth: 1
+          - task: AzureCLI@3
+            displayName: Change repository access
+            inputs:
+              connectionType: azureDevOps
+              azureDevOpsServiceConnection: repo-access # holds the approval check
+              scriptType: pscore
+              scriptLocation: scriptPath
+              scriptPath: pipelines/repo-access/Set-RepoAccess.ps1
+            env:
+              # Passed as variables, never pasted into the script, so typed text cannot run as code.
+              ACCESS_ACTION: ${{ parameters.action }}
+              ACCESS_REPOSITORY: ${{ parameters.repository }}
+              ACCESS_USER: ${{ parameters.user }}
+              ACCESS_LEVEL: ${{ parameters.access }}

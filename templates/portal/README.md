@@ -2,9 +2,17 @@
 
 Angular web app (`web`) and .NET API (`api`), using the shared platform services.
 
+**Add a module** (list, form, details, approval, export) by copying the sample one:
+
+    node tools/add-module.mjs TravelRequest TR "Travel requests" "طلبات السفر"
+
+**Check everything** (build, lint, tests): `node tools/check.mjs`
+
+With Claude Code, `/add-module` does the copy and then changes the fields, texts and approval steps for you.
+
 | Do this | Where |
 |---|---|
-| Add your own screens and rename "purchase requests" | `web/src/app/requests`, `api/PurchaseRequests` |
+| The sample module. Remove it when you have your own | `web/src/app/requests`, `api/PurchaseRequests` |
 | Menu, and which roles see each item | `web/src/app/app.ts` |
 | English and Arabic text | `web/src/app/text.ts` |
 | Brand colour | `web/src/styles.css` |
