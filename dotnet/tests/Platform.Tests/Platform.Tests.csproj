@@ -13,6 +13,7 @@
     <ProjectReference Include="../../services/ApprovalsService/ApprovalsService.csproj" />
     <ProjectReference Include="../../services/AuditService/AuditService.csproj" />
     <ProjectReference Include="../../services/FilesService/FilesService.csproj" />
+    <ProjectReference Include="../../services/MonitorService/MonitorService.csproj" />
     <ProjectReference Include="../../services/NotificationsService/NotificationsService.csproj" />
     <ProjectReference Include="../../../templates/portal/api/SamplePortal.Api.csproj" />
   </ItemGroup>

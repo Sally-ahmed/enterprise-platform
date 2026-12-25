@@ -9,6 +9,7 @@ export const TEXT: Dictionary = {
   'home.HR': { en: 'Training, recruitment and staff services', ar: 'التدريب والتوظيف وخدمات الموظفين' },
   'home.Finance': { en: 'Accounting tools and audit services', ar: 'أدوات المحاسبة وخدمات التدقيق' },
   'home.Operations': { en: 'Branches, furniture and logistics', ar: 'الفروع والأثاث والخدمات اللوجستية' },
+  'nav.health': { en: 'Service health', ar: 'حالة الخدمات' },
   'nav.dashboard': { en: 'Dashboard', ar: 'لوحة المعلومات' },
   'nav.requests': { en: 'Requests', ar: 'الطلبات' },
   'nav.inbox': { en: 'Approvals (Checker)', ar: 'الاعتمادات' },

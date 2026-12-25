@@ -15,5 +15,6 @@ export class App {
     { text: 'nav.dashboard', icon: 'dashboard', link: '/dashboard' },
     { text: 'nav.requests', icon: 'description', link: '/requests' },
     { text: 'nav.inbox', icon: 'check_circle', link: '/inbox', roles: ['Portal.Reader'], badge: this.pending.count },
+    { text: 'nav.health', icon: 'monitor_heart', link: '/health', roles: ['Platform.Operator'] },
   ];
 }

@@ -21,6 +21,8 @@ public static class Policies
     public const string Service = "platform-service";
     public const string Admin = "platform-admin";
     public const string Auditor = "platform-auditor";
+    /// <summary>May look at the health of services, and nothing else.</summary>
+    public const string Operator = "platform-operator";
 }
 
 public static class PlatformRoles
@@ -28,6 +30,7 @@ public static class PlatformRoles
     public const string Service = "Platform.Service";
     public const string Admin = "Platform.Admin";
     public const string Auditor = "Platform.Auditor";
+    public const string Operator = "Platform.Operator";
 }
 
 /// <summary>Who is calling. Inject it anywhere in a request.</summary>
@@ -94,7 +97,8 @@ public static class Security
             .AddPolicy(Policies.User, p => p.RequireAuthenticatedUser().RequireAssertion(c => !IsApp(c.User)))
             .AddPolicy(Policies.Service, p => p.RequireAuthenticatedUser().RequireClaim("roles", PlatformRoles.Service).RequireAssertion(c => IsApp(c.User)))
             .AddPolicy(Policies.Admin, p => p.RequireAuthenticatedUser().RequireClaim("roles", PlatformRoles.Admin))
-            .AddPolicy(Policies.Auditor, p => p.RequireAuthenticatedUser().RequireClaim("roles", PlatformRoles.Auditor));
+            .AddPolicy(Policies.Auditor, p => p.RequireAuthenticatedUser().RequireClaim("roles", PlatformRoles.Auditor))
+            .AddPolicy(Policies.Operator, p => p.RequireAuthenticatedUser().RequireClaim("roles", PlatformRoles.Operator, PlatformRoles.Admin));
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<CurrentUser>();
     }

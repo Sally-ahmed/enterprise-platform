@@ -19,6 +19,9 @@ switch (builder.Configuration["Files:Scanner"])
     case "None": builder.Services.AddSingleton<IVirusScanner, NoScanner>(); break;
     default: throw new InvalidOperationException("Set Files:Scanner to ClamAv, or to None to accept unscanned files.");
 }
+builder.Services.AddHealthChecks()
+    .AddCheck<StorageHealthCheck>("storage", timeout: TimeSpan.FromSeconds(5))
+    .AddCheck<ScannerHealthCheck>("virusScanner", timeout: TimeSpan.FromSeconds(5));
 var app = builder.Build();
 app.UsePlatformService();
 

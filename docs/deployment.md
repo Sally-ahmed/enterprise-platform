@@ -28,7 +28,7 @@ It lives outside the program folder, so upgrades do not touch it.
     "Kestrel": { "Endpoints": { "Https": { "Url": "https://+:443", "Certificate": { "Path": "/etc/platform/portal.pfx", "Password": "..." } } } }
 
 On Linux a port below 1024 also needs `AmbientCapabilities=CAP_NET_BIND_SERVICE` in the unit, or put your load balancer in front.
-Allow only the portals and other services to reach ports 5101-5104.
+Allow only the portals and other services to reach ports 5101-5105.
 
 ## 4. Install
 
@@ -44,6 +44,8 @@ OpenShift: build the image from the same folder with `deploy/openshift/Dockerfil
 the files service then needs a shared folder.
 
 ## 5. When something is wrong
+
+Start with the service health page: it names the part that failed. See [monitoring](monitoring.md).
 
 | You see | Look at |
 |---|---|

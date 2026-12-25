@@ -48,6 +48,7 @@ People sign in with Entra ID in the browser. Portals and services call each othe
 | `Approver.*` | Decide steps that name this role | Platform services |
 | `Platform.Admin` | Change approval steps and notification texts | Platform services |
 | `Platform.Auditor` | Read and export the audit trail | Platform services |
+| `Platform.Operator` | See the health of services | Platform services, and the portal that shows the page |
 | `Platform.Service` | Applications only: call the services | Platform services |
 
 `Auth:Mode=Dev`, the user switcher, works only when the environment is `Development`. Programs refuse to start with it anywhere else.

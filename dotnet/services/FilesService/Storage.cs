@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.Net.Sockets;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace FilesService;
 
@@ -14,6 +15,15 @@ public class FileStore
     {
         _root = Path.GetFullPath(config["Files:Root"] ?? throw new InvalidOperationException("Missing setting Files:Root."));
         Directory.CreateDirectory(_root);
+    }
+
+    /// <summary>Proves the folder can be written to, and returns the free space in bytes.</summary>
+    public async Task<long> ProbeAsync(CancellationToken ct)
+    {
+        var probe = Path.Combine(_root, $".probe-{Guid.NewGuid():N}");
+        await File.WriteAllTextAsync(probe, "ok", ct);
+        File.Delete(probe);
+        return new DriveInfo(_root).AvailableFreeSpace;
     }
 
     // Paths come only from the generated id, never from the user's file name.
@@ -61,11 +71,14 @@ public static class FileTypes
 public interface IVirusScanner
 {
     Task<ScanStatus> ScanAsync(Stream content, CancellationToken ct);
+    /// <summary>Throws if the scanner cannot be used.</summary>
+    Task PingAsync(CancellationToken ct);
 }
 
 public class NoScanner : IVirusScanner
 {
     public Task<ScanStatus> ScanAsync(Stream content, CancellationToken ct) => Task.FromResult(ScanStatus.NotScanned);
+    public Task PingAsync(CancellationToken ct) => Task.CompletedTask;
 }
 
 /// <summary>ClamAV over its INSTREAM protocol. If the scanner is unreachable the upload fails; nothing is let through unscanned.</summary>
@@ -73,8 +86,7 @@ public class ClamAvScanner(IConfiguration config) : IVirusScanner
 {
     public async Task<ScanStatus> ScanAsync(Stream content, CancellationToken ct)
     {
-        using var tcp = new TcpClient();
-        await tcp.ConnectAsync(config["Files:ClamAvHost"] ?? "localhost", config.GetValue("Files:ClamAvPort", 3310), ct);
+        using var tcp = await ConnectAsync(ct);
         await using var net = tcp.GetStream();
         await net.WriteAsync("zINSTREAM\0"u8.ToArray(), ct);
         var buffer = new byte[64 * 1024];
@@ -92,6 +104,65 @@ public class ClamAvScanner(IConfiguration config) : IVirusScanner
         if (reply.EndsWith(" OK")) return ScanStatus.Clean;
         if (reply.EndsWith(" FOUND")) return ScanStatus.Infected;
         throw new InvalidOperationException($"Virus scanner error: {reply}");
+    }
+
+    public async Task PingAsync(CancellationToken ct)
+    {
+        using var tcp = await ConnectAsync(ct);
+        await using var net = tcp.GetStream();
+        await net.WriteAsync("zPING\0"u8.ToArray(), ct);
+        using var reader = new StreamReader(net, Encoding.ASCII);
+        var reply = await reader.ReadToEndAsync(ct);
+        if (!reply.StartsWith("PONG")) throw new InvalidOperationException("The virus scanner gave an unexpected answer.");
+    }
+
+    private async Task<TcpClient> ConnectAsync(CancellationToken ct)
+    {
+        var tcp = new TcpClient();
+        try
+        {
+            await tcp.ConnectAsync(config["Files:ClamAvHost"] ?? "localhost", config.GetValue("Files:ClamAvPort", 3310), ct);
+            return tcp;
+        }
+        catch
+        {
+            tcp.Dispose();
+            throw;
+        }
+    }
+}
+
+public class StorageHealthCheck(FileStore store) : IHealthCheck
+{
+    private const long Gigabyte = 1024 * 1024 * 1024;
+
+    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var free = await store.ProbeAsync(cancellationToken);
+            var data = new Dictionary<string, object> { ["freeGigabytes"] = free / Gigabyte };
+            return free < Gigabyte ? HealthCheckResult.Degraded("Less than 1 GB is free.", data: data) : HealthCheckResult.Healthy(data: data);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return HealthCheckResult.Unhealthy("The file folder cannot be written to."); }
+    }
+}
+
+/// <summary>Degraded, not down: downloads still work without the scanner, but uploads are refused.</summary>
+public class ScannerHealthCheck(IVirusScanner scanner) : IHealthCheck
+{
+    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    {
+        if (scanner is NoScanner) return HealthCheckResult.Healthy("Scanning is switched off.");
+        try
+        {
+            await scanner.PingAsync(cancellationToken);
+            return HealthCheckResult.Healthy();
+        }
+        catch (Exception e) when (e is SocketException or IOException or InvalidOperationException or OperationCanceledException)
+        {
+            return HealthCheckResult.Degraded("The virus scanner cannot be reached. Uploads are refused.");
+        }
     }
 }
 

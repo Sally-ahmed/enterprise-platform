@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Identity.Client;
 
@@ -141,10 +142,16 @@ public record DevToken(string Id, string Name, string? Email, string[] Roles, bo
 
 public static class PlatformClientExtensions
 {
+    /// <summary>Sends this application's own token with every call. Use only for addresses of the shared services.</summary>
+    public static IHttpClientBuilder AddPlatformToken(this IHttpClientBuilder client)
+    {
+        client.Services.TryAddTransient<AppTokenHandler>();
+        return client.AddHttpMessageHandler<AppTokenHandler>();
+    }
+
     /// <summary>Registers typed clients. Base addresses come from Platform:Services:{Audit|Notifications|Files|Approvals}.</summary>
     public static IServiceCollection AddPlatformClients(this IServiceCollection services, IConfiguration config)
     {
-        services.AddTransient<AppTokenHandler>();
         Add<AuditClient>("Audit");
         Add<NotificationsClient>("Notifications");
         Add<FilesClient>("Files");
@@ -159,7 +166,7 @@ public static class PlatformClientExtensions
                     ?? throw new InvalidOperationException($"Missing setting Platform:Services:{name}.");
                 c.BaseAddress = new Uri($"{url.TrimEnd('/')}/");
             })
-            .AddHttpMessageHandler<AppTokenHandler>()
+            .AddPlatformToken()
             .AddStandardResilienceHandler();
         }
     }

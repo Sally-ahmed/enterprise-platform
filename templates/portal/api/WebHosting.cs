@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Yarp.ReverseProxy.Configuration;
 using Yarp.ReverseProxy.Transforms;
 
@@ -11,6 +12,7 @@ public static class WebHosting
 {
     public static void AddWebHosting(this WebApplicationBuilder builder)
     {
+        builder.Services.AddHealthChecks().AddCheck<WebAppHealthCheck>("webApp");
         var services = builder.Configuration.GetSection("Platform:Services").GetChildren().ToList();
         builder.Services.AddReverseProxy().LoadFromMemory(
             [.. services.Select(s => new RouteConfig
@@ -60,4 +62,13 @@ public static class WebHosting
         app.Map("/platform/{**_}", () => Results.NotFound());
         app.MapFallbackToFile("index.html").AllowAnonymous();
     }
+}
+
+/// <summary>Catches a release that was installed without the Angular files. In development "npm start" serves them.</summary>
+public class WebAppHealthCheck(IWebHostEnvironment env) : IHealthCheck
+{
+    public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default) =>
+        Task.FromResult(env.IsDevelopment() || env.WebRootFileProvider.GetFileInfo("index.html").Exists
+            ? HealthCheckResult.Healthy()
+            : HealthCheckResult.Unhealthy("The Angular files are missing from wwwroot."));
 }

@@ -29,6 +29,7 @@ providePlatform({ text: TEXT, devUsers: [...] })   // app.config.ts: sign-in, er
 | `<pk-approval-timeline>` | Steps and comments | **approval** | |
 | `<pk-approval-actions>` | Decide on a details page. Hidden from people who cannot decide | **approvalId** | decided |
 | `<pk-notification-bell>` | Already inside the shell | | |
+| `<pk-service-health>` | Status of every service. See [monitoring](monitoring.md) | | |
 
 ## Table
 

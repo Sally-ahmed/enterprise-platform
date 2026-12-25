@@ -15,6 +15,7 @@ import { ErrorMessages, authInterceptor, errorInterceptor } from './http';
 import { KIT_TEXT } from './kit-text';
 import { LanguageService } from './language';
 import { Approval } from './models';
+import { ServiceHealth } from './service-health';
 import { Shell } from './shell';
 
 const approval: Approval = {
@@ -166,6 +167,25 @@ describe('ui-kit', () => {
       expect(textOf(f)).toContain(layout === 'side' ? 'Welcome back, Sara' : 'Welcome, Sara');
       f.destroy();
     }
+  });
+
+  it('service health shows what is wrong, and says so when the monitor itself is down', () => {
+    const service = {
+      name: 'Approvals', status: 'Down', since: '2026-01-01T00:00:00Z', checkedAt: '2026-01-01T00:01:00Z', responseMs: 12, detail: 'database', version: '1.2.0+abc',
+      startedAt: null, components: [{ name: 'database', status: 'Down', detail: 'Cannot connect.' }, { name: 'myQueue', status: 'Up', detail: null }], uptime24h: 99.5, uptime30d: null,
+    };
+    const f = TestBed.createComponent(ServiceHealth);
+    f.detectChanges();
+    http.expectOne('/platform/monitor/api/status').flush({ overall: 'Down', now: '2026-01-01T00:01:00Z', intervalSeconds: 30, services: [service], events: [] });
+    f.detectChanges();
+    for (const text of ['Some services are down', 'Approvals', 'Cannot connect.', 'myQueue', '99.5%', '1.2.0']) expect(textOf(f)).toContain(text);
+    expect(textOf(f)).not.toContain('+abc');
+    click(f, 'Check now');
+    http.expectOne('/platform/monitor/api/status/check').flush(null, { status: 502, statusText: 'Bad gateway' });
+    f.detectChanges();
+    expect(textOf(f)).toContain('The monitor cannot be reached');
+    expect(textOf(f)).not.toContain('Approvals');
+    f.destroy();
   });
 
   it('timeline shows who decided and who is next', () => {

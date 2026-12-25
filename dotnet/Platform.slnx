@@ -7,6 +7,7 @@
     <Project Path="services/ApprovalsService/ApprovalsService.csproj" />
     <Project Path="services/AuditService/AuditService.csproj" />
     <Project Path="services/FilesService/FilesService.csproj" />
+    <Project Path="services/MonitorService/MonitorService.csproj" />
     <Project Path="services/NotificationsService/NotificationsService.csproj" />
   </Folder>
   <Folder Name="/tests/">

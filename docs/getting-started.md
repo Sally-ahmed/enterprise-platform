@@ -13,6 +13,7 @@ The account menu switches between three people, so you can try the whole flow al
 1. As **Sara (employee)**, create a request and submit it.
 2. As **Omar (manager)**, open Approvals and approve it.
 3. As **Laila (finance)**, approve it again. Sara's request is now Approved, and she has a notification.
+4. As **Nour (operations)**, open Service health to see every service.
 
 ## Create a portal
 

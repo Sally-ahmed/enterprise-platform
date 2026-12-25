@@ -36,6 +36,21 @@ public static class PlatformServiceExtensions
     public static WebApplicationBuilder AddPlatformService<TDb>(this WebApplicationBuilder builder, bool sendsMessages = false)
         where TDb : PlatformDbContext
     {
+        builder.AddPlatformHost();
+        builder.AddPlatformDatabase<TDb>();
+        var checks = builder.Services.AddHealthChecks().AddCheck<DbHealthCheck<TDb>>("database", tags: ["ready"], timeout: TimeSpan.FromSeconds(5));
+        if (sendsMessages)
+        {
+            builder.Services.AddPlatformClients(builder.Configuration);
+            builder.Services.AddHostedService<OutboxWorker<TDb>>();
+            checks.AddCheck<OutboxHealthCheck<TDb>>("outbox", timeout: TimeSpan.FromSeconds(5));
+        }
+        return builder;
+    }
+
+    /// <summary>The same without a database: settings file, sign-in, errors, health and tracing.</summary>
+    public static WebApplicationBuilder AddPlatformHost(this WebApplicationBuilder builder)
+    {
         // One settings file per service, kept outside the program folder so upgrades never overwrite it.
         if (Environment.GetEnvironmentVariable("PLATFORM_CONFIG") is { Length: > 0 } settings)
             builder.Configuration.AddJsonFile(Path.GetFullPath(settings), optional: false, reloadOnChange: false);
@@ -43,7 +58,6 @@ public static class PlatformServiceExtensions
         builder.Services.AddWindowsService();
         builder.Services.AddSystemd();
         builder.AddPlatformSecurity();
-        builder.AddPlatformDatabase<TDb>();
 
         builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = c =>
@@ -57,7 +71,7 @@ public static class PlatformServiceExtensions
             }
         });
         builder.Services.AddOpenApi();
-        builder.Services.AddHealthChecks().AddCheck<DbHealthCheck<TDb>>("database", tags: ["ready"]);
+        builder.Services.AddHealthChecks();
         builder.Services.Configure<ForwardedHeadersOptions>(o =>
             o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
@@ -68,11 +82,6 @@ public static class PlatformServiceExtensions
                 .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
                 .UseOtlpExporter();
 
-        if (sendsMessages)
-        {
-            builder.Services.AddPlatformClients(builder.Configuration);
-            builder.Services.AddHostedService<OutboxWorker<TDb>>();
-        }
         return builder;
     }
 
@@ -96,6 +105,7 @@ public static class PlatformServiceExtensions
         app.UseAuthorization();
         app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();
         app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") }).AllowAnonymous();
+        app.MapActuator();
         if (app.Environment.IsDevelopment()) app.MapOpenApi().AllowAnonymous();
         return app;
     }

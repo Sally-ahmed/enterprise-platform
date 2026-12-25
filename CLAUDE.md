@@ -4,7 +4,7 @@ Shared .NET 10 services, Angular 22 component library and a portal template. Det
 
 | Path | Holds |
 |---|---|
-| `dotnet/services/<Name>Service` | Audit 5101, Files 5102, Notifications 5103, Approvals 5104. `Program.cs` has the endpoints |
+| `dotnet/services/<Name>Service` | Audit 5101, Files 5102, Notifications 5103, Approvals 5104, Monitor 5105 (no database, on purpose). `Program.cs` has the endpoints |
 | `dotnet/libs/Platform.ServiceKit`, `Platform.Clients` | Shared code, and contracts between services |
 | `dotnet/tests/Platform.Tests` | All backend tests |
 | `angular/projects/ui-kit` | `@platform/ui-kit`. Text in `kit-text.ts`, colours in `styles.css` |

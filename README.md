@@ -4,7 +4,7 @@ Ready-made parts for building portals: shared .NET services, an Angular componen
 
 | Folder | What it is |
 |---|---|
-| `dotnet/services` | Four shared services: approvals, notifications, files, audit |
+| `dotnet/services` | Shared services: approvals, notifications, files, audit, and a monitor that watches them all |
 | `dotnet/libs` | NuGet packages every .NET portal uses: sign-in, errors, database, outbox, Excel export, service clients |
 | `angular/projects/ui-kit` | `@platform/ui-kit`: page frame, table, form, upload, approvals, notifications, dashboard, Arabic/English |
 | `templates/portal` | A complete sample portal. It is also the template for new ones |
@@ -21,6 +21,7 @@ Ready-made parts for building portals: shared .NET services, an Angular componen
 | [UI components](docs/ui-kit.md) | Use the Angular components |
 | [Services](docs/services.md) | Call approvals, notifications, files and audit, from .NET or anything else |
 | [Deployment](docs/deployment.md) | Install on VMs or OpenShift, settings, database, SonarQube, problems |
+| [Monitoring](docs/monitoring.md) | See the health of every service, and get alerts |
 | [Entra ID](docs/entra.md) | Set up sign-in and roles |
 | [Repository access](docs/repo-access.md) | Approve who gets access to which repository |
 | [Prompts for Claude](docs/claude-prompts.md) | Build with Claude using fewer tokens |

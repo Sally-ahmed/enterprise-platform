@@ -18,7 +18,8 @@
       "Audit": "http://<AUDIT-HOST>:5101",
       "Files": "http://<FILES-HOST>:5102",
       "Notifications": "http://<NOTIFICATIONS-HOST>:5103",
-      "Approvals": "http://<APPROVALS-HOST>:5104"
+      "Approvals": "http://<APPROVALS-HOST>:5104",
+      "Monitor": "http://<MONITOR-HOST>:5105"
     }
   },
   "Web": {

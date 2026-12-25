@@ -1,0 +1,61 @@
+{
+  "Urls": "http://+:5105",
+  "Auth": {
+    "Mode": "Entra",
+    "Authority": "https://login.microsoftonline.com/<TENANT-ID>",
+    "Audience": "api://<PLATFORM-CLIENT-ID>",
+    "ClientId": "<PLATFORM-CLIENT-ID>",
+    "ClientSecret": "<SECRET>"
+  },
+  "Platform": {
+    "Scope": "api://<PLATFORM-CLIENT-ID>/.default"
+  },
+  "Email": {
+    "Host": "<SMTP-HOST>",
+    "Port": 587,
+    "UseTls": true,
+    "From": "Service monitor <monitor@example.com>",
+    "User": "",
+    "Password": ""
+  },
+  "Monitor": {
+    "IntervalSeconds": 30,
+    "TimeoutSeconds": 10,
+    "FailuresBeforeAlert": 2,
+    "HistoryFile": "/var/lib/platform/monitor/history.jsonl",
+    "AlertEmails": [
+      "operations@example.com"
+    ],
+    "StatusPage": "https://<PORTAL-ADDRESS>/health",
+    "Services": [
+      {
+        "Name": "Sample portal",
+        "Url": "https://<PORTAL-ADDRESS>/actuator/health"
+      },
+      {
+        "Name": "Audit",
+        "Url": "http://<AUDIT-HOST>:5101/actuator/health",
+        "SendToken": true
+      },
+      {
+        "Name": "Files",
+        "Url": "http://<FILES-HOST>:5102/actuator/health",
+        "SendToken": true
+      },
+      {
+        "Name": "Notifications",
+        "Url": "http://<NOTIFICATIONS-HOST>:5103/actuator/health",
+        "SendToken": true
+      },
+      {
+        "Name": "Approvals",
+        "Url": "http://<APPROVALS-HOST>:5104/actuator/health",
+        "SendToken": true
+      },
+      {
+        "Name": "A Spring Boot service",
+        "Url": "http://<HOST>:8080/actuator/health"
+      }
+    ]
+  }
+}

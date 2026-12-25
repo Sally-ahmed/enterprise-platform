@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: 'requests/new', loadComponent: () => import('./requests/edit.page').then((m) => m.EditPage) },
   { path: 'requests/:id', loadComponent: () => import('./requests/detail.page').then((m) => m.DetailPage) },
   { path: 'requests/:id/edit', loadComponent: () => import('./requests/edit.page').then((m) => m.EditPage) },
+  { path: 'health', canActivate: [requireRole('Platform.Operator')], loadComponent: () => import('./health.page').then((m) => m.HealthPage) },
   { path: 'not-allowed', component: NotAllowed },
   { path: '**', redirectTo: 'home' },
 ];

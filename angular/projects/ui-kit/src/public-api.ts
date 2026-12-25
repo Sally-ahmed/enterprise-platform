@@ -11,6 +11,7 @@ export * from './lib/language';
 export * from './lib/models';
 export * from './lib/notification-bell';
 export * from './lib/platform';
+export * from './lib/service-health';
 export * from './lib/shell';
 export * from './lib/shell-settings';
 export * from './lib/status-chip';

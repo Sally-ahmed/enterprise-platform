@@ -6,6 +6,7 @@
 | Files | 5102 | Uploads: checks the type and content, scans for viruses, controls who can read |
 | Notifications | 5103 | In-portal messages and e-mail, from texts in both languages |
 | Approvals | 5104 | Approval steps, inbox and decisions |
+| Monitor | 5105 | Watches every service and sends alerts. See [monitoring](monitoring.md) |
 
 "App" below means a portal or service calling with its own token and the role `Platform.Service`. "User" is a signed-in person.
 
